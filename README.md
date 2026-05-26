@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# Decentralized Voting Portal (React Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The client-side dashboard for the Blockchain-Based Online Voting System, built using React, TypeScript, and Vite. It provides an intuitive, real-time user interface for voter registration, ballot submission, candidate profiles, and live-updating election result analytics.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+- **Voter Registration & Verification**: Connects with backend endpoints to register users and cross-verify with Aadhaar cards.
+- **Constituency-based Ballots**: Displays custom candidate lists based on the registered voter's constituency.
+- **Smart Contract Interactivity**: Communicates directly with deployed Ethereum smart contracts via `ethers` for on-chain ballot casting.
+- **Real-Time Dashboards**: Receives live WebSocket alerts and election result changes using `socket.io-client`.
+- **Elegant Modern UI**: Styled with TailwindCSS, Lucide icons, and Radix UI components, with complete support for dark mode.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack & Key Libraries
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Build Tool & Framework**: Vite + React 19 (TypeScript)
+- **State Management**: Redux Toolkit & React-Redux
+- **Data Fetching**: TanStack React Query & Axios
+- **Web3 Integration**: Ethers.js (v6)
+- **Real-Time Client**: Socket.io-client
+- **UI Components**: Radix UI (Dialog, Popover, Label, Alert Dialog)
+- **Styling**: TailwindCSS (v4) & Vanilla CSS
+- **Notifications**: Sonner toast alerts
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## ⚙️ Configuration & Environment Variables
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Create a `.env` file in the root directory to define the backend API URL:
+
+```env
+VITE_API_URL=http://localhost:5249/api
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🏃 Run Locally
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Install Dependencies
+```bash
+npm install
+```
+
+### 2. Run Development Server
+```bash
+npm run dev
+```
+By default, the Vite client will start on `http://localhost:5173`.
+
+### 3. Build for Production
+```bash
+npm run build
+npm run preview
 ```
