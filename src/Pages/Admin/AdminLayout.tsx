@@ -173,7 +173,7 @@ export default function AdminLayout() {
             </div>
             <button
               onClick={handleLogout}
-              className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-850 text-xs sm:text-sm font-semibold transition-all lg:hidden"
+              className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-850 text-xs sm:text-sm font-semibold transition-all text-rose-400"
             >
               Logout
             </button>

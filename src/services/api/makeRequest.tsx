@@ -4,7 +4,7 @@ import axios, { type AxiosRequestConfig } from "axios";
 import { authStore } from "@/store/auth.store";
 import { setLoading } from "@/store/slice/ui.slice";
 
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:7041";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5249/api";
 
 const makeRequest = async <T,>({
   pathname,
@@ -19,7 +19,7 @@ const makeRequest = async <T,>({
   }
 
   // Auto-inject token from store if not provided
-  const authToken = token || (authStore.getState() as any).auth.token;
+  const authToken = token || (authStore.getState() as any).auth?.user?.token;
 
   try {
     const response = await axios({

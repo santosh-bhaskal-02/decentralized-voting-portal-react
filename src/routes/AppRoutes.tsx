@@ -57,6 +57,7 @@ const AppRoutes = () => {
             <Route path="manage-booths" element={<BoothList />} />
             <Route path="blockchain-audit" element={<BlockchainAudit />} />
             <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="*" element={<Navigate to="dashboard" replace />} />
           </Route>
 
           {/* Home Redirection depending on user role */}

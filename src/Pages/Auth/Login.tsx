@@ -47,14 +47,15 @@ export default function Login() {
       toast.success(data.message || 'Login successful!');
 
       const user = {
-        voterId: data.voterId,
-        voterCardNumber: data.voterCardNumber || voterCardNumber,
-        name: data.name || data.fullName || '',
-        email: data.email || '',
-        constituency: data.constituency || '',
-        pollingBooth: data.pollingBooth || '',
-        role: data.role || 'Voter',
-        hasVoted: data.hasVoted ?? false,
+        voterId: data.user?.sub || data.voterId || '',
+        voterCardNumber: data.user?.identifier || data.voterCardNumber || voterCardNumber,
+        name: data.user?.name || data.name || data.fullName || '',
+        email: data.user?.email || data.email || '',
+        constituency: data.user?.constituency || data.constituency || '',
+        pollingBooth: data.user?.pollingBooth || data.pollingBooth || '',
+        role: data.user?.role || data.role || 'Voter',
+        hasVoted: data.user?.hasVoted ?? data.hasVoted ?? false,
+        token: data.accessToken,
       };
 
       dispatch(setCredential(user));

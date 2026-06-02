@@ -39,6 +39,22 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleResetElection = async () => {
+    const confirmReset = window.confirm(
+      'WARNING: This will reset the hasVoted status for all voters and clear all local vote counts. Ensure you have restarted your blockchain node / redeployed the contract to clear the blockchain. Continue?'
+    );
+    if (!confirmReset) return;
+
+    try {
+      const response = await adminApi.resetElection();
+      toast.success(response.data?.message || 'Election reset successfully!');
+      loadStats();
+    } catch (err: any) {
+      console.error('Failed to reset election:', err);
+      toast.error('Failed to reset election.');
+    }
+  };
+
   useEffect(() => {
     loadStats();
 
@@ -66,10 +82,19 @@ export default function AdminDashboard() {
           <span className="text-xxs font-bold text-indigo-400 uppercase tracking-widest bg-indigo-500/10 px-2.5 py-1 rounded-full border border-indigo-500/20 inline-block">
             Election Control Room
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Admin Dashboard</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">Admin Dashboard</h1>
           <p className="text-slate-400 text-sm max-w-xl">
             Monitor voters, approvals, candidates, votes, and election activity from one centralized workspace.
           </p>
+          <div className="pt-2">
+            <button
+              onClick={handleResetElection}
+              className="px-4 py-2 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 rounded-xl text-rose-450 text-xs font-bold transition-all flex items-center space-x-1.5"
+            >
+              <span>🔄</span>
+              <span>Reset Election Session</span>
+            </button>
+          </div>
         </div>
 
         <div className="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 shadow-inner flex flex-col items-center justify-center text-center md:w-48">
